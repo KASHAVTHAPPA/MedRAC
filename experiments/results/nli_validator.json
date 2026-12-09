@@ -1,0 +1,65 @@
+{
+  "cases": 250,
+  "similarity": {
+    "accept_rate": {
+      "supported": 1.0,
+      "negated": 1.0,
+      "swapped": 0.752,
+      "unrelated": 0.164
+    },
+    "balanced_accuracy": 0.681,
+    "ms_per_claim": 85.55
+  },
+  "nli": {
+    "accept_rate": {
+      "supported": 0.992,
+      "negated": 0.004,
+      "swapped": 0.24,
+      "unrelated": 0.06
+    },
+    "balanced_accuracy": 0.945,
+    "ms_per_claim": 185.38
+  },
+  "examples": [
+    {
+      "passage": "You can lower your risk of having a heart attack, even if you have already had a heart attack or have been told that your chances of having a heart attack are high. To prevent a heart attack, you will need to make lifestyle changes. You may also need to get treatment for conditions that raise your risk. Lifestyle changes you can make to lower your risk for heart attack include the following: - If you smoke, quit. - Maintain a healthy weight. Lose weight gradually if you are overweight or obese. If you smoke, quit. Maintain a healthy weight. Lose weight gradually if you are overweight or obese. - Follow a heart healthy diet -- such as one low in salt, saturated fat and trans fat, and calories -- to prevent or reduce high blood pressure and high blood cholesterol and maintain a healthy weight. - Be as physically active as you can. Follow a heart healthy diet -- such as one low in salt, saturated fat and trans fat, and calories -- to prevent or reduce high blood",
+      "focus": "Heart Attack",
+      "supported": "You can lower your risk of having a heart attack, even if you have already had a heart attack or have been told that your chances of having a heart attack are high.",
+      "negated": "You can lower your risk of having a heart attack, even if you have already had a heart attack or have been told that your chances of having a heart attack are not high.",
+      "swapped": "You can lower your risk of having a Gangliocytoma, even if you have already had a Gangliocytoma or have been told that your chances of having a Gangliocytoma are high.",
+      "unrelated": "Whipworm is a soil-transmitted helminth (STH) and is the third most common roundworm of humans."
+    },
+    {
+      "passage": "Lattice corneal dystrophy type II is a rare condition; however, the prevalence is unknown. While this condition can be found in populations worldwide, it was first described in Finland and is more common there.",
+      "focus": "lattice corneal dystrophy type II",
+      "supported": "Lattice corneal dystrophy type II is a rare condition; however, the prevalence is unknown.",
+      "negated": "Lattice corneal dystrophy type II is not a rare condition; however, the prevalence is unknown.",
+      "swapped": "Childhood Leukemia is a rare condition; however, the prevalence is unknown.",
+      "unrelated": "Preeclampsia is a common condition in all populations, occurring in 2 to 8 percent of pregnancies."
+    },
+    {
+      "passage": "high-density lipoproteins (HDL). low-density lipoproteins (LDL) high-density lipoproteins (HDL). What Does LDL Cholesterol Do? Low-density lipoproteins (LDL) carry cholesterol to all the cells in your body, including the arteries that supply blood to your heart. LDL cholesterol is sometimes called bad cholesterol because it can build up in the walls of your arteries. The higher the level of LDL cholesterol in your blood, the greater your chances of getting heart disease. What Does HDL Cholesterol Do? High-density lipoproteins (HDL) carry cholesterol away from the cells in your body. HDL cholesterol is sometimes called good cholesterol because it helps remove cholesterol from your artery walls. The liver then removes the cholesterol from your body. The higher your HDL cholesterol level, the lower your chances of getting heart disease. If Your Blood Cholesterol Is Too High Too much cholesterol in your blood is called high blood cholesterol. It can be serious. It increases your chances of having a heart attack or getting heart disease. When the cholesterol level in your blood is too high, it can build up in the walls of",
+      "focus": "High Blood Cholesterol",
+      "supported": "If Your Blood Cholesterol Is Too High Too much cholesterol in your blood is called high blood cholesterol.",
+      "negated": "If Your Blood Cholesterol Is Too High Too much cholesterol in your blood is not called high blood cholesterol.",
+      "swapped": "If Your Blood Cholesterol Is Too High Too much cholesterol in your blood is called Digestive Diseases.",
+      "unrelated": "Gnathodiaphyseal dysplasia is a disorder that affects the bones."
+    },
+    {
+      "passage": "Key Points - There are different types of treatment for patients with non-small cell lung cancer. - Nine types of standard treatment are used: - Surgery - Radiation therapy - Chemotherapy - Targeted therapy - Laser therapy - Photodynamic therapy (PDT) - Cryosurgery - Electrocautery - Watchful waiting - New types of treatment are being tested in clinical trials. - Chemoprevention - Radiosensitizers - New combinations - Patients may want to think about taking part in a clinical trial. - Patients can enter clinical trials before, during, or after starting their cancer treatment. - Follow-up tests may be needed. There are different types of treatment for patients with non-small cell lung cancer. Different types of treatments are available for patients with non-small cell lung cancer. Some treatments are standard (the currently used treatment), and some are being tested in clinical trials. A treatment clinical trial is a research study meant to help improve current treatments or obtain information on new treatments for patients with cancer. When clinical trials show that a new treatment is better than the standard treatment, the",
+      "focus": "Non-Small Cell Lung Cancer",
+      "supported": "There are different types of treatment for patients with non-small cell lung cancer.",
+      "negated": "There are not different types of treatment for patients with non-small cell lung cancer.",
+      "swapped": "There are different types of treatment for patients with microphthalmia.",
+      "unrelated": "Decisions about whether to continue, change, or stop treatment may be based on the results of these tests."
+    },
+    {
+      "passage": "How might mastocytic enterocolitis be treated? There is very limited information in the medical literature about the treatment of mastocytic enterocolitis. Options that have been suggested include antihistamines and/or medications that alter mast cell mediator release and function, or mast cell stabilizers. Symptoms of chronic diarrhea may be relieved by staying well-hydrated and avoiding dehydration; maintaining a well-balanced diet; and avoiding alcohol and beverages that contain caffeine. People with a diagnosis of mastocytic enterocolitis who are looking for specific treatment options should speak with their healthcare provider.",
+      "focus": "Mastocytic enterocolitis",
+      "supported": "There is very limited information in the medical literature about the treatment of mastocytic enterocolitis.",
+      "negated": "There is not very limited information in the medical literature about the treatment of mastocytic enterocolitis.",
+      "swapped": "There is very limited information in the medical literature about the treatment of Dentures.",
+      "unrelated": "Bronchiectasis often is treated with medicines, hydration, and chest physical therapy (CPT)."
+    }
+  ]
+}

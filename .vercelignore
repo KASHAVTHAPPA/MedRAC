@@ -7,3 +7,7 @@ tests
 experiments/results/raw
 __pycache__
 .pytest_cache
+models/extra
+experiments/results/llm_cache
+data/index/bm25*
+data/alt_index

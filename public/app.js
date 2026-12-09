@@ -15,9 +15,9 @@ const EXAMPLES = [
 ];
 
 const MODE_HINT = {
-  full: "Cache + retrieval + checks: the complete pipeline.",
-  rag: "Always retrieves fresh evidence; the cache is switched off.",
-  llm_only: "Baseline: the LLM answers alone, with no sources and no checks.",
+  full: "Safety, cache, retrieval, LLM and checks: the complete MedRAC-QA pipeline.",
+  rag: "Baseline: retrieval + LLM + evidence checks, with the cache switched off, so every question is answered afresh.",
+  llm_only: "Baseline: the LLM answers from memory, with no sources, no checks and no cache (the emergency screen still runs).",
 };
 
 const ROUTE = {

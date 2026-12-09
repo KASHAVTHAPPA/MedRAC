@@ -2,7 +2,7 @@
 
 Every value has a sensible default, so the app runs with no configuration
 except an LLM API key. The thresholds (tau, gamma, delta) were chosen on the
-development split by the scripts in experiments/ (see docs/RESULTS.md).
+development split by the scripts in experiments/ (see docs/FINAL_RESULTS.md).
 """
 
 from __future__ import annotations
@@ -75,6 +75,13 @@ class Settings:
 
     # ---- RAG ----
     top_k: int = field(default_factory=lambda: _int("TOP_K", 5))
+    # "dense" (MiniLM cosine) or "hybrid" (dense + BM25 keywords, fused by RRF)
+    retrieval: str = field(default_factory=lambda: _env("RETRIEVAL", "dense"))
+    # "similarity" (embedding + word overlap) or "nli" (entailment model, see nli.py)
+    validator: str = field(default_factory=lambda: _env("VALIDATOR", "similarity"))
+    nli_model_dir: Path = field(
+        default_factory=lambda: Path(_env("NLI_MODEL_DIR", str(ROOT / "models" / "extra" / "nli-deberta-xsmall")))
+    )
     # gamma: minimum similarity of the best passage before we try to answer
     evidence_threshold: float = field(default_factory=lambda: _float("EVIDENCE_THRESHOLD", 0.40))
     # delta: minimum similarity between an answer sentence and its cited passage

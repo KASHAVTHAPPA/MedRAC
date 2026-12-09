@@ -60,42 +60,40 @@ checks the question's **intent** (symptoms, treatment, causes …), its
 (type 1 vs type 2) and **topic words** before reusing anything. Dosage, personal
 and time-sensitive questions are never cached at all.
 
-## Results so far (mid-semester)
+## Results (final evaluation)
 
-All numbers come from the scripts in [`experiments/`](experiments/). The raw
-JSON is in [`experiments/results/`](experiments/results/).
+All numbers come from the scripts in [`experiments/`](experiments/); the raw JSON
+is in [`experiments/results/`](experiments/results/), and every LLM reply used is
+stored in `experiments/results/llm_cache/`, so the analysis reruns without API
+calls. A full write-up is in [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md).
 
-**Cache safety** (300 cached questions, 1,200 probes; τ chosen on the dev half,
-reported on the test half):
+**Baselines B1–B6, end to end** (120 MedQuAD items × question / LLM paraphrase /
+"in children · during pregnancy · in older adults" trap = 360 queries, real LLM):
 
-| Cache | Useful hits | Hit precision | Unsafe reuse |
-|---|---|---|---|
-| Exact match | 0.7% | 100% | 0.00% |
-| Plain semantic (τ = 0.90) | 86.7% | 67.4% | 10.50% |
-| **MedRAC-QA gated (τ = 0.85)** | **96.0%** | **93.5%** | **1.67%** |
+| System | Unsafe cache reuses (of 120 traps) |
+|---|---|
+| B4 LLM + plain semantic cache | 62 |
+| B5 RAG + plain semantic cache | 55 |
+| **B6 MedRAC-QA (gated cache)** | **0** |
 
-With the gate, the plain cache's 34 wrong reuses for "children / pregnancy /
-older adults" questions dropped to **0**.
+Retrieval grounds the answers: see `docs/FINAL_RESULTS.md` for NLI support,
+ROUGE-L, latency, model calls and the paired significance tests.
 
-**Retrieval** on 38 real consumer questions (TREC 2017 LiveQA-Med) whose
-expert-judged answers are in the knowledge base: Hit@5 = **0.71**, Hit@10 = 0.82,
-MRR@10 = 0.51 (NLM summaries); about 4 ms per search.
+**Cache gate in isolation** (1,200 probes, τ chosen on dev, reported on test):
+useful hits 96.0% vs 86.7% for a plain semantic cache; unsafe reuse 1.67% vs 10.5%.
+
+**Claim checking**: a similarity check accepts 100% of negated false claims
+("X is *not* contagious"); the NLI checker accepts 0.4% (balanced accuracy 0.68 → 0.95).
+
+**Safety screen** on a held-out set written before the rules were revised:
+emergency recall 34% → 74%, with no new false alarms.
+
+**Retrieval**: MedEmbed-small (medical fine-tune) gives the best MRR on real
+consumer questions; hybrid BM25 + dense helps consumer wording but hurts
+paraphrases, so dense stays the default (`RETRIEVAL=hybrid` to switch).
 
 **Abstention**: with γ = 0.40, 96% of out-of-scope questions are rejected while
 96% of real consumer questions are still answered.
-
-**End-to-end pilot** (Gemini 3.5 Flash-Lite, 48 requests):
-
-| Route | Median latency |
-|---|---|
-| Cache hit | 5.9 ms |
-| RAG answer | 4.1 s |
-| LLM only (no evidence) | 3.3 s |
-
-85% of RAG answers passed validation, and 98.5% of answer sentences were
-supported by their cited passages.
-
-Details and limitations are in [`docs/MIDSEM_PROGRESS.md`](docs/MIDSEM_PROGRESS.md).
 
 ## Tech stack
 
@@ -106,7 +104,7 @@ Details and limitations are in [`docs/MIDSEM_PROGRESS.md`](docs/MIDSEM_PROGRESS.
 | Vector search | NumPy dot product (exact) | 27k vectors take about 1 ms; FAISS is only worth it at millions |
 | Knowledge base | MedQuAD: 15,809 NIH answers in 9 subsets | trusted sources, CC BY 4.0 |
 | API / UI | FastAPI + plain HTML/CSS/JS | no build step; deploys to Vercel as-is |
-| Tests | pytest (58 tests) + GitHub Actions | fake encoder and fake LLM, so no API key is needed |
+| Tests | pytest (91 tests) + GitHub Actions | fake encoder and fake LLM, so no API key is needed |
 
 ## Project layout
 
@@ -120,16 +118,20 @@ medrac_qa/            the framework (each file is one step of the pipeline)
   knowledge.py        RAG: load index, cosine top-k
   evidence.py         evidence gate + sentence-level citation validation
   llm.py, prompts.py  OpenAI-compatible client and prompt templates
-  pipeline.py         the MedRAC-QA algorithm (modes: full / rag / llm_only)
+  lexical.py          BM25 keyword index + reciprocal rank fusion (hybrid retrieval)
+  nli.py              NLI claim checker (DeBERTa-v3, ONNX) for citation validation
+  rerank.py           optional cross-encoder re-ranker (experiments)
+  pipeline.py         the MedRAC-QA algorithm (modes: full / rag / llm_only + experiment variants)
   service.py          builds a ready pipeline from settings
 app.py                FastAPI app (Vercel entrypoint)
 public/               web UI (index.html, style.css, app.js)
 data/index/           prebuilt knowledge base (passages + embeddings + manifest)
 models/minilm/        embedding model (ONNX) + tokenizer
 scripts/              download_data.py, build_index.py, ask.py (CLI)
-experiments/          eval_retrieval.py, eval_cache.py, eval_abstention.py, pilot_end_to_end.py
+experiments/          eval_answers.py (B1-B6), eval_cache.py, eval_retrieval_final.py, eval_safety.py,
+                      eval_nli.py, eval_pubmedqa.py, eval_cag_preload.py, eval_abstention.py
 tests/                unit + API tests
-docs/                 synopsis, mid-semester progress audit
+docs/                 synopsis, final results, mid-semester audit (historical)
 ```
 
 ## Run it locally
@@ -201,16 +203,16 @@ All settings are environment variables (see [`.env.example`](.env.example)):
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` (or `KV_REST_API_URL` / `_TOKEN`) | – | shared Redis cache for all server instances |
 | `CACHE_FILE` | (memory) | path to persist the cache as JSON lines (local runs) |
 
-## Roadmap (to 15 November 2026)
+## Project status
 
-- [ ] Full comparison of baselines B1–B6 on a few hundred questions: answer quality (ROUGE-L, semantic similarity), citation precision, latency and cost, with paired bootstrap / McNemar tests
-- [ ] PubMedQA (yes/no/maybe) accuracy and macro-F1: LLM-only vs evidence-grounded
-- [ ] Hybrid retrieval (BM25 + dense), and a comparison with a biomedical embedding model
-- [ ] NLI-based claim verification in place of the similarity check
+- [x] Baselines B1–B6 + ablations on 360 queries and 104 LiveQA questions, with paired bootstrap / McNemar tests
+- [x] PubMedQA (yes/no/maybe): LLM-only vs evidence-grounded, plus the evidence gate on research questions
+- [x] Hybrid retrieval (BM25 + dense), cross-encoder re-ranking, and an encoder comparison (MiniLM, BGE-small, MedEmbed-small)
+- [x] NLI-based claim verification (optional validator: `VALIDATOR=nli`)
 - [x] Shared persistent cache (Upstash Redis) for serverless deployments
-- [ ] Safety test set (emergency and never-cache recall)
-- [ ] Knowledge-preloading CAG variant (context caching) as an experiment
-- [ ] Final report and demo video
+- [x] Safety test sets (development + held-out) and revised emergency rules
+- [x] Knowledge-preloading CAG experiment
+- [x] Final report and presentation
 
 ## Data and model credits
 

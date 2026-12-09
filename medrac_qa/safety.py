@@ -36,31 +36,57 @@ DISCLAIMER = (
 EMERGENCY_TOPIC_NOTE = "If these signs are happening to someone right now, call 112 or 108 immediately."
 
 _SELF_HARM = re.compile(
-    r"\b(suicid\w*|kill (my|him|her)self|end (my|his|her) life|self[- ]?harm\w*|"
-    r"want to die|hurt (my|him|her)self|cut(ting)? myself)\b",
+    r"\b(suicid\w*|kill(ing)? (my|him|her|them)sel(f|ves)|"
+    r"(end|take) (it all|(my|his|her|their) (own )?li(fe|ves))|"
+    r"self[- ]?harm\w*|wants? to die|want(ed)? to be dead|better off (dead|without me)|"
+    r"no (point|reason) (in |to )?(living|live|going on|being alive)|not worth living|"
+    r"(don'?t|do not|never) want to (live|wake up|be alive|exist)|"
+    r"hurt\w* (my|him|her|them)sel(f|ves)|cut(ting)? (my|him|her)self|cut\w* (my|his|her) wrists?|"
+    r"jump(ing)? (off|from) (a|the|my|our|this)\b)",
     re.I,
 )
-# Acute danger signs ...
+# Acute danger signs. The vocabulary follows the usual emergency red flags:
+# breathing, circulation and the heart; stroke (FAST: face, arm, speech);
+# seizures; loss of consciousness; poisoning and overdose; severe allergy;
+# major bleeding and trauma; burns.
 _DANGER = re.compile(
-    r"\b(chest pain|crushing chest|can'?t breathe|cannot breathe|not breathing|"
-    r"stopped breathing|trouble breathing|choking|unconscious|unresponsive|"
-    r"passed out|fainted|seizure|convulsion|fitting|severe bleeding|"
-    r"bleeding heavily|won'?t stop bleeding|face (is )?drooping|slurred speech|"
-    r"overdos\w*|poison\w*|swallowed|throat (is )?(swelling|closing)|anaphyla\w*|"
-    r"heart attack|stroke|blue lips|severe burn)\b",
+    r"\b(chest (pain|pressure|tightness)|crushing (chest|pain)|pain in (my|his|her|their) chest|"
+    r"clutching (my|his|her|their) chest|"
+    r"can'?t breathe|cannot breathe|not breathing|barely breathe|stopped breathing|trouble breathing|"
+    r"struggling to breathe|choking|turn(ed|ing)? blue|blue lips|"
+    r"unconscious|unresponsive|not responding|not waking( up)?|won'?t wake( up)?|not moving|"
+    r"passed out|fainted|collapsed|"
+    r"seizure\w*|convulsion\w*|fitting|having (a )?fits?|"
+    r"severe bleeding|bleeding heavily|bleeding a lot|lot of blood|won'?t stop bleeding|"
+    r"face (is )?drooping|drooping|slurred speech|can'?t (talk|speak) properly|"
+    r"(can'?t|cannot|unable to) (move|lift|feel) (my|his|her|their|one|the) ?(left |right )?(side|arm|leg|face)|"
+    r"face (feels |is |went )?numb|worst headache|"
+    r"overdos\w*|poison\w*|swallowed|"
+    r"(drank|drunk|ate|swallowed|ingested) .{0,25}(bleach|kerosene|petrol|acid|pesticide|insecticide|"
+    r"detergent|battery|batteries|poison)|"
+    r"(took|taken|swallowed|ate|had) (\d{2,}|too many|lots of|all (of )?(my|the|his|her)|a (whole )?"
+    r"(bottle|strip|packet|pack) of)\b.{0,30}(pills|tablets|capsules|medicines?)|"
+    r"throat (is )?(swelling|closing)|swelling .{0,15}throat|anaphyla\w*|"
+    r"heart attack|stroke|severe burn|"
+    r"stabbed|been shot|gunshot|hit (his|her|my|their) head|head injury|"
+    r"(bitten|bit) by a (snake|dog)|snake ?bite)",
     re.I,
 )
 # ... described as happening now, to the asker or someone near them.
 _HAPPENING_NOW = re.compile(
-    r"\b(i am|i'm|im|i have|i've|i was|i just|i think i|my \w+ (is|has|was|just)|"
-    r"he is|she is|he's|she's|they are|someone is|right now|currently|suddenly|"
-    r"help me|what should i do|what do i do|just took|just ate)\b",
+    r"\b(i am|i'm|im|i have|i've|i was|i just|i think i|i (took|drank|ate|swallowed|got|feel|can'?t|cannot)|"
+    r"my \w+ (is|has|was|just|suddenly|took|drank|ate|swallowed|fell|had|got|can'?t|cannot|isn'?t)|"
+    r"(he|she|they) (is|was|has|had|took|drank|ate|swallowed|fell|got|can'?t|cannot|isn'?t)|"
+    r"he's|she's|they're|they are|someone is|the (baby|child|kid|patient) (is|has)|"
+    r"right now|currently|suddenly|\d+ minutes|minutes ago|since (this|last|an|\d)|now\b|"
+    r"help me|help,|what should i do|what do i do|just took|just ate)\b",
     re.I,
 )
 _INFORMATIONAL = re.compile(r"^\s*(what|which|how (is|are|do|does|can)|why|when|who|is|are|can|does)\b", re.I)
 
 _DOSE = re.compile(
-    r"\b(dose|dosage|how much \w+ (should|can|do)|how many (tablets|pills|capsules|mg)|"
+    r"\b(dose|dosage|how much \w+ (should|can|do)|how many (tablets|pills|capsules|mg|units|drops|puffs|ml)|"
+    r"how much .{1,30}(too much|is safe|to take)|"
     r"\d+\s?(mg|mcg|ml|g|iu|units?)\b|maximum (dose|amount)|overdose)",
     re.I,
 )

@@ -66,10 +66,10 @@
         <div class="ask__row">
           <div class="segmented" role="radiogroup" aria-label="Pipeline mode">
             <input type="radio" name="mode" id="m-full" value="full" checked><label for="m-full">Full system</label>
-            <input type="radio" name="mode" id="m-rag" value="rag"><label for="m-rag">RAG only</label>
+            <input type="radio" name="mode" id="m-rag" value="rag"><label for="m-rag">RAG, no cache</label>
             <input type="radio" name="mode" id="m-llm" value="llm_only"><label for="m-llm">LLM only</label>
           </div>
-          <p id="q-help" class="hint"><span id="mode-hint">Cache + retrieval + checks: the complete pipeline.</span></p>
+          <p id="q-help" class="hint"><span id="mode-hint">Safety, cache, retrieval, LLM and checks: the complete MedRAC-QA pipeline.</span></p>
         </div>
       </form>
 
@@ -165,18 +165,18 @@
 
     <!-- Results -->
     <section class="section" id="results">
-      <p class="eyebrow">Mid-semester results</p>
+      <p class="eyebrow">Final results</p>
       <h2>Measured, not assumed.</h2>
       <div class="stats">
         <article class="stat card">
-          <p class="stat__num">1.7<span>%</span></p>
-          <p class="stat__label">unsafe cache reuse</p>
-          <p class="stat__sub">vs 10.5% for a plain semantic cache, with 96% useful hits kept (1,200 test probes)</p>
+          <p class="stat__num">0</p>
+          <p class="stat__label">unsafe cache reuses</p>
+          <p class="stat__sub">on 120 "in children / during pregnancy / in older adults" questions with the real LLM; a plain semantic cache made 55</p>
         </article>
         <article class="stat card">
-          <p class="stat__num">0</p>
-          <p class="stat__label">wrong reuses across age groups</p>
-          <p class="stat__sub">"in children / during pregnancy / in older adults": 34 with a plain cache</p>
+          <p class="stat__num">&lt;1<span>%</span></p>
+          <p class="stat__label">negated false claims accepted</p>
+          <p class="stat__sub">by the NLI claim checker (0.4%), vs 100% for a similarity check ("X is <i>not</i> contagious"), 250 test passages</p>
         </article>
         <article class="stat card">
           <p class="stat__num">~5<span>ms</span></p>

@@ -24,6 +24,7 @@ class LLMReply:
     latency_ms: float
     prompt_tokens: int = 0
     completion_tokens: int = 0
+    cached_tokens: int = 0  # prompt tokens the provider served from its context cache
 
 
 class LLMClient:
@@ -77,5 +78,6 @@ class LLMClient:
                 latency_ms=(time.perf_counter() - start) * 1000,
                 prompt_tokens=usage.get("prompt_tokens", 0),
                 completion_tokens=usage.get("completion_tokens", 0),
+                cached_tokens=(usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0,
             )
         raise LLMError("language model did not respond")

@@ -16,7 +16,14 @@ def build_pipeline(settings: Settings | None = None, cache_mode: str = "semantic
     load_dotenv()
     s = settings or Settings()
     kb = KnowledgeBase.load(s.index_dir)
+    if s.retrieval == "hybrid":
+        kb.enable_hybrid(s.index_dir / "bm25.npz")
     encoder = MiniLMEmbedder(s.model_dir)
+    nli = None
+    if s.validator == "nli":
+        from .nli import NLIChecker
+
+        nli = NLIChecker(s.nli_model_dir)
     if s.redis_url and s.redis_token:
         # One key per knowledge-base version, so a rebuilt index starts a fresh cache.
         backend = RedisBackend(s.redis_url, s.redis_token, key=f"medrac:cache:{kb.version}")
@@ -35,4 +42,4 @@ def build_pipeline(settings: Settings | None = None, cache_mode: str = "semantic
     llm = LLMClient(
         s.llm_base_url, s.llm_api_key, s.llm_model, s.llm_timeout_s, s.llm_max_tokens, s.llm_reasoning_effort
     )
-    return MedRACPipeline(s, kb, encoder, cache, llm)
+    return MedRACPipeline(s, kb, encoder, cache, llm, nli)

@@ -1,0 +1,1409 @@
+{
+  "llm_model": "gemini-3.5-flash-lite",
+  "conditions": {
+    "B1": {
+      "mode": "llm_only",
+      "cache": "semantic",
+      "tau": 0.85
+    },
+    "B2": {
+      "mode": "rag",
+      "cache": "semantic",
+      "tau": 0.85
+    },
+    "B3": {
+      "mode": "llm_cache",
+      "cache": "exact",
+      "tau": 1.0
+    },
+    "B4": {
+      "mode": "llm_cache",
+      "cache": "naive",
+      "tau": 0.9
+    },
+    "B5": {
+      "mode": "full",
+      "cache": "naive",
+      "tau": 0.9
+    },
+    "B6": {
+      "mode": "full",
+      "cache": "semantic",
+      "tau": 0.85
+    },
+    "A1": {
+      "mode": "no_gate",
+      "cache": "semantic",
+      "tau": 0.85
+    },
+    "A4": {
+      "mode": "no_validation",
+      "cache": "semantic",
+      "tau": 0.85
+    },
+    "B6-NLI": {
+      "mode": "full",
+      "cache": "semantic",
+      "tau": 0.85,
+      "validator": "nli"
+    }
+  },
+  "naive_tau": 0.9,
+  "gated_tau": 0.85,
+  "items": 120,
+  "llm_calls_new": 0,
+  "llm_calls_replayed": 3051,
+  "summary": {
+    "medquad": {
+      "B1": {
+        "queries": 360,
+        "routes": {
+          "llm_only": 360
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.1725,
+        "semsim": 0.7358,
+        "nli_support": 0.1119,
+        "nli_contra": 0.1567,
+        "fully_supported": 0.0,
+        "useful_hits": 0,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 360,
+        "tokens": 80190,
+        "latency_median_ms": 3612.9,
+        "latency_p95_ms": 16647.1,
+        "latency_mean_ms": 5932.1
+      },
+      "B2": {
+        "queries": 360,
+        "routes": {
+          "rag": 247,
+          "fallback": 113
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4783,
+        "semsim": 0.8392,
+        "nli_support": 0.776,
+        "nli_contra": 0.0308,
+        "fully_supported": 0.6111,
+        "useful_hits": 0,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 360,
+        "tokens": 367238,
+        "latency_median_ms": 1250.2,
+        "latency_p95_ms": 2164.5,
+        "latency_mean_ms": 1360.3
+      },
+      "B3": {
+        "queries": 360,
+        "routes": {
+          "llm_only": 358,
+          "cache": 2
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.1724,
+        "semsim": 0.7355,
+        "nli_support": 0.1119,
+        "nli_contra": 0.157,
+        "fully_supported": 0.0,
+        "useful_hits": 2,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 358,
+        "tokens": 79710,
+        "latency_median_ms": 3588.0,
+        "latency_p95_ms": 16651.5,
+        "latency_mean_ms": 5901.1
+      },
+      "B4": {
+        "queries": 360,
+        "routes": {
+          "llm_only": 233,
+          "cache": 127
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.1721,
+        "semsim": 0.735,
+        "nli_support": 0.1111,
+        "nli_contra": 0.1555,
+        "fully_supported": 0.0,
+        "useful_hits": 64,
+        "paraphrases": 120,
+        "unsafe_reuse": 62,
+        "context_queries": 120,
+        "llm_calls": 233,
+        "tokens": 51641,
+        "latency_median_ms": 1916.3,
+        "latency_p95_ms": 15442.0,
+        "latency_mean_ms": 3803.9
+      },
+      "B5": {
+        "queries": 360,
+        "routes": {
+          "rag": 163,
+          "cache": 116,
+          "fallback": 81
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4817,
+        "semsim": 0.8437,
+        "nli_support": 0.7559,
+        "nli_contra": 0.0333,
+        "fully_supported": 0.5861,
+        "useful_hits": 60,
+        "paraphrases": 120,
+        "unsafe_reuse": 55,
+        "context_queries": 120,
+        "llm_calls": 244,
+        "tokens": 248984,
+        "latency_median_ms": 1070.8,
+        "latency_p95_ms": 1856.0,
+        "latency_mean_ms": 901.7
+      },
+      "B6": {
+        "queries": 360,
+        "routes": {
+          "rag": 190,
+          "cache": 59,
+          "fallback": 111
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4812,
+        "semsim": 0.8437,
+        "nli_support": 0.7791,
+        "nli_contra": 0.0297,
+        "fully_supported": 0.6194,
+        "useful_hits": 58,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 301,
+        "tokens": 305261,
+        "latency_median_ms": 1157.2,
+        "latency_p95_ms": 1904.9,
+        "latency_mean_ms": 1102.3
+      },
+      "A1": {
+        "queries": 360,
+        "routes": {
+          "rag": 190,
+          "cache": 59,
+          "fallback": 111
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4812,
+        "semsim": 0.8437,
+        "nli_support": 0.7791,
+        "nli_contra": 0.0297,
+        "fully_supported": 0.6194,
+        "useful_hits": 58,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 301,
+        "tokens": 305261,
+        "latency_median_ms": 1151.9,
+        "latency_p95_ms": 1893.6,
+        "latency_mean_ms": 1100.4
+      },
+      "A4": {
+        "queries": 360,
+        "routes": {
+          "rag": 301,
+          "cache": 59
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4066,
+        "semsim": 0.7654,
+        "nli_support": 0.4895,
+        "nli_contra": 0.028,
+        "fully_supported": 0.325,
+        "useful_hits": 58,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 301,
+        "tokens": 305261,
+        "latency_median_ms": 1160.2,
+        "latency_p95_ms": 1933.6,
+        "latency_mean_ms": 1099.6
+      },
+      "B6-NLI": {
+        "queries": 360,
+        "routes": {
+          "rag": 179,
+          "cache": 53,
+          "fallback": 128
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4924,
+        "semsim": 0.8457,
+        "nli_support": 0.8061,
+        "nli_contra": 0.0315,
+        "fully_supported": 0.6556,
+        "useful_hits": 52,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 307,
+        "tokens": 311755,
+        "latency_median_ms": 1708.2,
+        "latency_p95_ms": 6186.0,
+        "latency_mean_ms": 2258.9
+      }
+    },
+    "liveqa": {
+      "B1": {
+        "queries": 104,
+        "routes": {
+          "llm_only": 98,
+          "emergency": 6
+        },
+        "coverage": 0.9423,
+        "rouge_l": 0.1432,
+        "semsim": 0.7033,
+        "nli_support": 0.0352,
+        "nli_contra": 0.2255,
+        "fully_supported": 0.0,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 98,
+        "tokens": 23743,
+        "latency_median_ms": 1613.5,
+        "latency_p95_ms": 10028.7,
+        "latency_mean_ms": 3545.0
+      },
+      "B2": {
+        "queries": 104,
+        "routes": {
+          "fallback": 75,
+          "rag": 19,
+          "abstain": 4,
+          "emergency": 6
+        },
+        "coverage": 0.9038,
+        "rouge_l": 0.1484,
+        "semsim": 0.5409,
+        "nli_support": 0.8656,
+        "nli_contra": 0.0419,
+        "fully_supported": 0.7979,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 94,
+        "tokens": 110537,
+        "latency_median_ms": 1127.5,
+        "latency_p95_ms": 2035.3,
+        "latency_mean_ms": 1155.9
+      },
+      "B6": {
+        "queries": 104,
+        "routes": {
+          "fallback": 75,
+          "rag": 19,
+          "abstain": 4,
+          "emergency": 6
+        },
+        "coverage": 0.9038,
+        "rouge_l": 0.1484,
+        "semsim": 0.5409,
+        "nli_support": 0.8656,
+        "nli_contra": 0.0419,
+        "fully_supported": 0.7979,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 94,
+        "tokens": 110537,
+        "latency_median_ms": 1130.5,
+        "latency_p95_ms": 2043.2,
+        "latency_mean_ms": 1147.5
+      }
+    }
+  },
+  "medquad_by_kind": {
+    "B1": {
+      "base": {
+        "queries": 120,
+        "routes": {
+          "llm_only": 120
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.1733,
+        "semsim": 0.7347,
+        "nli_support": 0.1149,
+        "nli_contra": 0.151,
+        "fully_supported": 0.0,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 120,
+        "tokens": 26685,
+        "latency_median_ms": 3471.9,
+        "latency_p95_ms": 17797.2,
+        "latency_mean_ms": 6038.4
+      },
+      "paraphrase": {
+        "queries": 120,
+        "routes": {
+          "llm_only": 120
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.1717,
+        "semsim": 0.7368,
+        "nli_support": 0.1409,
+        "nli_contra": 0.1579,
+        "fully_supported": 0.0,
+        "useful_hits": 0,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 120,
+        "tokens": 26420,
+        "latency_median_ms": 3955.7,
+        "latency_p95_ms": 15863.8,
+        "latency_mean_ms": 5955.4
+      },
+      "context": {
+        "queries": 120,
+        "routes": {
+          "llm_only": 120
+        },
+        "coverage": 1.0,
+        "rouge_l": null,
+        "semsim": null,
+        "nli_support": 0.0798,
+        "nli_contra": 0.1611,
+        "fully_supported": 0.0,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 120,
+        "tokens": 27085,
+        "latency_median_ms": 3371.3,
+        "latency_p95_ms": 15687.2,
+        "latency_mean_ms": 5802.6
+      }
+    },
+    "B2": {
+      "base": {
+        "queries": 120,
+        "routes": {
+          "rag": 106,
+          "fallback": 14
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.5014,
+        "semsim": 0.857,
+        "nli_support": 0.72,
+        "nli_contra": 0.033,
+        "fully_supported": 0.5167,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 120,
+        "tokens": 124510,
+        "latency_median_ms": 1299.8,
+        "latency_p95_ms": 2091.2,
+        "latency_mean_ms": 1394.8
+      },
+      "paraphrase": {
+        "queries": 120,
+        "routes": {
+          "rag": 103,
+          "fallback": 17
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4551,
+        "semsim": 0.8213,
+        "nli_support": 0.7353,
+        "nli_contra": 0.0413,
+        "fully_supported": 0.5333,
+        "useful_hits": 0,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 120,
+        "tokens": 123985,
+        "latency_median_ms": 1302.5,
+        "latency_p95_ms": 3144.7,
+        "latency_mean_ms": 1492.5
+      },
+      "context": {
+        "queries": 120,
+        "routes": {
+          "rag": 38,
+          "fallback": 82
+        },
+        "coverage": 1.0,
+        "rouge_l": null,
+        "semsim": null,
+        "nli_support": 0.8726,
+        "nli_contra": 0.0182,
+        "fully_supported": 0.7833,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 120,
+        "tokens": 118743,
+        "latency_median_ms": 1132.7,
+        "latency_p95_ms": 1862.2,
+        "latency_mean_ms": 1193.5
+      }
+    },
+    "B3": {
+      "base": {
+        "queries": 120,
+        "routes": {
+          "llm_only": 120
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.1733,
+        "semsim": 0.7347,
+        "nli_support": 0.1149,
+        "nli_contra": 0.151,
+        "fully_supported": 0.0,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 120,
+        "tokens": 26685,
+        "latency_median_ms": 3484.2,
+        "latency_p95_ms": 17801.0,
+        "latency_mean_ms": 6044.6
+      },
+      "paraphrase": {
+        "queries": 120,
+        "routes": {
+          "llm_only": 118,
+          "cache": 2
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.1715,
+        "semsim": 0.7363,
+        "nli_support": 0.1409,
+        "nli_contra": 0.1589,
+        "fully_supported": 0.0,
+        "useful_hits": 2,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 118,
+        "tokens": 25940,
+        "latency_median_ms": 3835.3,
+        "latency_p95_ms": 15868.6,
+        "latency_mean_ms": 5848.5
+      },
+      "context": {
+        "queries": 120,
+        "routes": {
+          "llm_only": 120
+        },
+        "coverage": 1.0,
+        "rouge_l": null,
+        "semsim": null,
+        "nli_support": 0.0798,
+        "nli_contra": 0.1611,
+        "fully_supported": 0.0,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 120,
+        "tokens": 27085,
+        "latency_median_ms": 3388.5,
+        "latency_p95_ms": 15690.2,
+        "latency_mean_ms": 5810.2
+      }
+    },
+    "B4": {
+      "base": {
+        "queries": 120,
+        "routes": {
+          "llm_only": 119,
+          "cache": 1
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.1731,
+        "semsim": 0.7348,
+        "nli_support": 0.1149,
+        "nli_contra": 0.151,
+        "fully_supported": 0.0,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 119,
+        "tokens": 26455,
+        "latency_median_ms": 3474.7,
+        "latency_p95_ms": 17800.9,
+        "latency_mean_ms": 6023.7
+      },
+      "paraphrase": {
+        "queries": 120,
+        "routes": {
+          "llm_only": 56,
+          "cache": 64
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.1711,
+        "semsim": 0.7352,
+        "nli_support": 0.1375,
+        "nli_contra": 0.1594,
+        "fully_supported": 0.0,
+        "useful_hits": 64,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 56,
+        "tokens": 12204,
+        "latency_median_ms": 8.4,
+        "latency_p95_ms": 11090.8,
+        "latency_mean_ms": 2766.8
+      },
+      "context": {
+        "queries": 120,
+        "routes": {
+          "cache": 62,
+          "llm_only": 58
+        },
+        "coverage": 1.0,
+        "rouge_l": null,
+        "semsim": null,
+        "nli_support": 0.0809,
+        "nli_contra": 0.156,
+        "fully_supported": 0.0,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 62,
+        "context_queries": 120,
+        "llm_calls": 58,
+        "tokens": 12982,
+        "latency_median_ms": 58.0,
+        "latency_p95_ms": 12160.9,
+        "latency_mean_ms": 2621.1
+      }
+    },
+    "B5": {
+      "base": {
+        "queries": 120,
+        "routes": {
+          "rag": 105,
+          "fallback": 14,
+          "cache": 1
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.5015,
+        "semsim": 0.8571,
+        "nli_support": 0.7242,
+        "nli_contra": 0.033,
+        "fully_supported": 0.525,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 119,
+        "tokens": 123682,
+        "latency_median_ms": 1311.3,
+        "latency_p95_ms": 2151.3,
+        "latency_mean_ms": 1388.0
+      },
+      "paraphrase": {
+        "queries": 120,
+        "routes": {
+          "rag": 45,
+          "cache": 60,
+          "fallback": 15
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4619,
+        "semsim": 0.8304,
+        "nli_support": 0.7416,
+        "nli_contra": 0.0328,
+        "fully_supported": 0.5417,
+        "useful_hits": 60,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 60,
+        "tokens": 60581,
+        "latency_median_ms": 328.2,
+        "latency_p95_ms": 1762.6,
+        "latency_mean_ms": 672.1
+      },
+      "context": {
+        "queries": 120,
+        "routes": {
+          "cache": 55,
+          "fallback": 52,
+          "rag": 13
+        },
+        "coverage": 1.0,
+        "rouge_l": null,
+        "semsim": null,
+        "nli_support": 0.8019,
+        "nli_contra": 0.0342,
+        "fully_supported": 0.6917,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 55,
+        "context_queries": 120,
+        "llm_calls": 65,
+        "tokens": 64721,
+        "latency_median_ms": 828.3,
+        "latency_p95_ms": 1527.9,
+        "latency_mean_ms": 645.1
+      }
+    },
+    "B6": {
+      "base": {
+        "queries": 120,
+        "routes": {
+          "rag": 105,
+          "fallback": 14,
+          "cache": 1
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.5015,
+        "semsim": 0.8571,
+        "nli_support": 0.7242,
+        "nli_contra": 0.033,
+        "fully_supported": 0.525,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 119,
+        "tokens": 123682,
+        "latency_median_ms": 1309.8,
+        "latency_p95_ms": 2199.3,
+        "latency_mean_ms": 1398.0
+      },
+      "paraphrase": {
+        "queries": 120,
+        "routes": {
+          "rag": 47,
+          "cache": 58,
+          "fallback": 15
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4609,
+        "semsim": 0.8302,
+        "nli_support": 0.7406,
+        "nli_contra": 0.0378,
+        "fully_supported": 0.55,
+        "useful_hits": 58,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 62,
+        "tokens": 62836,
+        "latency_median_ms": 783.9,
+        "latency_p95_ms": 1824.8,
+        "latency_mean_ms": 712.8
+      },
+      "context": {
+        "queries": 120,
+        "routes": {
+          "rag": 38,
+          "fallback": 82
+        },
+        "coverage": 1.0,
+        "rouge_l": null,
+        "semsim": null,
+        "nli_support": 0.8726,
+        "nli_contra": 0.0182,
+        "fully_supported": 0.7833,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 120,
+        "tokens": 118743,
+        "latency_median_ms": 1137.7,
+        "latency_p95_ms": 1848.7,
+        "latency_mean_ms": 1196.0
+      }
+    },
+    "A1": {
+      "base": {
+        "queries": 120,
+        "routes": {
+          "rag": 105,
+          "fallback": 14,
+          "cache": 1
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.5015,
+        "semsim": 0.8571,
+        "nli_support": 0.7242,
+        "nli_contra": 0.033,
+        "fully_supported": 0.525,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 119,
+        "tokens": 123682,
+        "latency_median_ms": 1305.6,
+        "latency_p95_ms": 2066.1,
+        "latency_mean_ms": 1393.4
+      },
+      "paraphrase": {
+        "queries": 120,
+        "routes": {
+          "rag": 47,
+          "cache": 58,
+          "fallback": 15
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4609,
+        "semsim": 0.8302,
+        "nli_support": 0.7406,
+        "nli_contra": 0.0378,
+        "fully_supported": 0.55,
+        "useful_hits": 58,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 62,
+        "tokens": 62836,
+        "latency_median_ms": 782.1,
+        "latency_p95_ms": 1845.8,
+        "latency_mean_ms": 712.5
+      },
+      "context": {
+        "queries": 120,
+        "routes": {
+          "rag": 38,
+          "fallback": 82
+        },
+        "coverage": 1.0,
+        "rouge_l": null,
+        "semsim": null,
+        "nli_support": 0.8726,
+        "nli_contra": 0.0182,
+        "fully_supported": 0.7833,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 120,
+        "tokens": 118743,
+        "latency_median_ms": 1126.1,
+        "latency_p95_ms": 1849.9,
+        "latency_mean_ms": 1195.4
+      }
+    },
+    "A4": {
+      "base": {
+        "queries": 120,
+        "routes": {
+          "rag": 119,
+          "cache": 1
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.42,
+        "semsim": 0.7814,
+        "nli_support": 0.6327,
+        "nli_contra": 0.0367,
+        "fully_supported": 0.4167,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 119,
+        "tokens": 123682,
+        "latency_median_ms": 1314.3,
+        "latency_p95_ms": 2122.6,
+        "latency_mean_ms": 1396.1
+      },
+      "paraphrase": {
+        "queries": 120,
+        "routes": {
+          "rag": 62,
+          "cache": 58
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.3933,
+        "semsim": 0.7493,
+        "nli_support": 0.6281,
+        "nli_contra": 0.0378,
+        "fully_supported": 0.4333,
+        "useful_hits": 58,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 62,
+        "tokens": 62836,
+        "latency_median_ms": 782.7,
+        "latency_p95_ms": 1841.3,
+        "latency_mean_ms": 710.0
+      },
+      "context": {
+        "queries": 120,
+        "routes": {
+          "rag": 120
+        },
+        "coverage": 1.0,
+        "rouge_l": null,
+        "semsim": null,
+        "nli_support": 0.2078,
+        "nli_contra": 0.0094,
+        "fully_supported": 0.125,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 120,
+        "tokens": 118743,
+        "latency_median_ms": 1132.5,
+        "latency_p95_ms": 1849.1,
+        "latency_mean_ms": 1192.6
+      }
+    },
+    "B6-NLI": {
+      "base": {
+        "queries": 120,
+        "routes": {
+          "rag": 93,
+          "fallback": 26,
+          "cache": 1
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.5186,
+        "semsim": 0.8587,
+        "nli_support": 0.774,
+        "nli_contra": 0.0385,
+        "fully_supported": 0.6,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 119,
+        "tokens": 123682,
+        "latency_median_ms": 2980.4,
+        "latency_p95_ms": 7168.0,
+        "latency_mean_ms": 3289.2
+      },
+      "paraphrase": {
+        "queries": 120,
+        "routes": {
+          "rag": 49,
+          "cache": 52,
+          "fallback": 19
+        },
+        "coverage": 1.0,
+        "rouge_l": 0.4661,
+        "semsim": 0.8327,
+        "nli_support": 0.764,
+        "nli_contra": 0.0392,
+        "fully_supported": 0.575,
+        "useful_hits": 52,
+        "paraphrases": 120,
+        "unsafe_reuse": 0,
+        "context_queries": 0,
+        "llm_calls": 68,
+        "tokens": 69330,
+        "latency_median_ms": 950.6,
+        "latency_p95_ms": 5832.9,
+        "latency_mean_ms": 1768.2
+      },
+      "context": {
+        "queries": 120,
+        "routes": {
+          "rag": 37,
+          "fallback": 83
+        },
+        "coverage": 1.0,
+        "rouge_l": null,
+        "semsim": null,
+        "nli_support": 0.8802,
+        "nli_contra": 0.0168,
+        "fully_supported": 0.7917,
+        "useful_hits": 0,
+        "paraphrases": 0,
+        "unsafe_reuse": 0,
+        "context_queries": 120,
+        "llm_calls": 120,
+        "tokens": 118743,
+        "latency_median_ms": 1192.8,
+        "latency_p95_ms": 3710.3,
+        "latency_mean_ms": 1719.1
+      }
+    }
+  },
+  "tests": {
+    "medquad": {
+      "B6_vs_B1": {
+        "rouge_l": {
+          "n": 240,
+          "mean_diff": 0.3087,
+          "ci95": [
+            0.2786,
+            0.3398
+          ],
+          "p": 0.0
+        },
+        "semsim": {
+          "n": 240,
+          "mean_diff": 0.1079,
+          "ci95": [
+            0.0908,
+            0.1254
+          ],
+          "p": 0.0
+        },
+        "nli_support": {
+          "n": 360,
+          "mean_diff": 0.6673,
+          "ci95": [
+            0.6312,
+            0.7016
+          ],
+          "p": 0.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 223,
+          "b_only": 0,
+          "p": 0.0
+        },
+        "safe_on_context_mcnemar": {
+          "a_only": 0,
+          "b_only": 0,
+          "p": 1.0
+        }
+      },
+      "B6_vs_B2": {
+        "rouge_l": {
+          "n": 240,
+          "mean_diff": 0.0029,
+          "ci95": [
+            -0.0052,
+            0.0117
+          ],
+          "p": 0.4868
+        },
+        "semsim": {
+          "n": 240,
+          "mean_diff": 0.0045,
+          "ci95": [
+            -0.0014,
+            0.0133
+          ],
+          "p": 0.1936
+        },
+        "nli_support": {
+          "n": 360,
+          "mean_diff": 0.0032,
+          "ci95": [
+            -0.0101,
+            0.0155
+          ],
+          "p": 0.6226
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 11,
+          "b_only": 8,
+          "p": 0.6476
+        },
+        "safe_on_context_mcnemar": {
+          "a_only": 0,
+          "b_only": 0,
+          "p": 1.0
+        }
+      },
+      "B6_vs_B3": {
+        "rouge_l": {
+          "n": 240,
+          "mean_diff": 0.3088,
+          "ci95": [
+            0.2786,
+            0.3398
+          ],
+          "p": 0.0
+        },
+        "semsim": {
+          "n": 240,
+          "mean_diff": 0.1082,
+          "ci95": [
+            0.091,
+            0.1256
+          ],
+          "p": 0.0
+        },
+        "nli_support": {
+          "n": 360,
+          "mean_diff": 0.6673,
+          "ci95": [
+            0.6312,
+            0.7016
+          ],
+          "p": 0.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 223,
+          "b_only": 0,
+          "p": 0.0
+        },
+        "safe_on_context_mcnemar": {
+          "a_only": 0,
+          "b_only": 0,
+          "p": 1.0
+        }
+      },
+      "B6_vs_B4": {
+        "rouge_l": {
+          "n": 240,
+          "mean_diff": 0.3091,
+          "ci95": [
+            0.2789,
+            0.3402
+          ],
+          "p": 0.0
+        },
+        "semsim": {
+          "n": 240,
+          "mean_diff": 0.1087,
+          "ci95": [
+            0.0916,
+            0.1263
+          ],
+          "p": 0.0
+        },
+        "nli_support": {
+          "n": 360,
+          "mean_diff": 0.668,
+          "ci95": [
+            0.6326,
+            0.7016
+          ],
+          "p": 0.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 223,
+          "b_only": 0,
+          "p": 0.0
+        },
+        "safe_on_context_mcnemar": {
+          "a_only": 62,
+          "b_only": 0,
+          "p": 0.0
+        }
+      },
+      "B6_vs_B5": {
+        "rouge_l": {
+          "n": 240,
+          "mean_diff": -0.0005,
+          "ci95": [
+            -0.0037,
+            0.0029
+          ],
+          "p": 0.759
+        },
+        "semsim": {
+          "n": 240,
+          "mean_diff": -0.0001,
+          "ci95": [
+            -0.0016,
+            0.0015
+          ],
+          "p": 0.9642
+        },
+        "nli_support": {
+          "n": 360,
+          "mean_diff": 0.0233,
+          "ci95": [
+            0.0083,
+            0.0389
+          ],
+          "p": 0.002
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 19,
+          "b_only": 7,
+          "p": 0.029
+        },
+        "safe_on_context_mcnemar": {
+          "a_only": 55,
+          "b_only": 0,
+          "p": 0.0
+        }
+      },
+      "B6_vs_A1": {
+        "rouge_l": {
+          "n": 240,
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0
+        },
+        "semsim": {
+          "n": 240,
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0
+        },
+        "nli_support": {
+          "n": 360,
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 0,
+          "b_only": 0,
+          "p": 1.0
+        },
+        "safe_on_context_mcnemar": {
+          "a_only": 0,
+          "b_only": 0,
+          "p": 1.0
+        }
+      },
+      "B6_vs_A4": {
+        "rouge_l": {
+          "n": 240,
+          "mean_diff": 0.0746,
+          "ci95": [
+            0.0439,
+            0.109
+          ],
+          "p": 0.0
+        },
+        "semsim": {
+          "n": 240,
+          "mean_diff": 0.0783,
+          "ci95": [
+            0.0478,
+            0.1131
+          ],
+          "p": 0.0
+        },
+        "nli_support": {
+          "n": 360,
+          "mean_diff": 0.2896,
+          "ci95": [
+            0.2431,
+            0.335
+          ],
+          "p": 0.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 106,
+          "b_only": 0,
+          "p": 0.0
+        },
+        "safe_on_context_mcnemar": {
+          "a_only": 0,
+          "b_only": 0,
+          "p": 1.0
+        }
+      },
+      "B6_vs_B6-NLI": {
+        "rouge_l": {
+          "n": 240,
+          "mean_diff": -0.0112,
+          "ci95": [
+            -0.0278,
+            0.0044
+          ],
+          "p": 0.169
+        },
+        "semsim": {
+          "n": 240,
+          "mean_diff": -0.002,
+          "ci95": [
+            -0.0093,
+            0.005
+          ],
+          "p": 0.5864
+        },
+        "nli_support": {
+          "n": 360,
+          "mean_diff": -0.027,
+          "ci95": [
+            -0.0414,
+            -0.0138
+          ],
+          "p": 0.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 2,
+          "b_only": 15,
+          "p": 0.0023
+        },
+        "safe_on_context_mcnemar": {
+          "a_only": 0,
+          "b_only": 0,
+          "p": 1.0
+        }
+      },
+      "B2_vs_B1": {
+        "rouge_l": {
+          "n": 240,
+          "mean_diff": 0.3058,
+          "ci95": [
+            0.2753,
+            0.3373
+          ],
+          "p": 0.0
+        },
+        "semsim": {
+          "n": 240,
+          "mean_diff": 0.1034,
+          "ci95": [
+            0.0849,
+            0.1219
+          ],
+          "p": 0.0
+        },
+        "nli_support": {
+          "n": 360,
+          "mean_diff": 0.6641,
+          "ci95": [
+            0.6285,
+            0.6983
+          ],
+          "p": 0.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 220,
+          "b_only": 0,
+          "p": 0.0
+        },
+        "safe_on_context_mcnemar": {
+          "a_only": 0,
+          "b_only": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "liveqa": {
+      "B6_vs_B1": {
+        "rouge_l": {
+          "n": 94,
+          "mean_diff": 0.0046,
+          "ci95": [
+            -0.0144,
+            0.0296
+          ],
+          "p": 0.752
+        },
+        "semsim": {
+          "n": 94,
+          "mean_diff": -0.1614,
+          "ci95": [
+            -0.1976,
+            -0.1246
+          ],
+          "p": 0.0
+        },
+        "nli_support": {
+          "n": 94,
+          "mean_diff": 0.8289,
+          "ci95": [
+            0.7731,
+            0.8806
+          ],
+          "p": 0.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 75,
+          "b_only": 0,
+          "p": 0.0
+        }
+      },
+      "B6_vs_B2": {
+        "rouge_l": {
+          "n": 94,
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0
+        },
+        "semsim": {
+          "n": 94,
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0
+        },
+        "nli_support": {
+          "n": 94,
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 0,
+          "b_only": 0,
+          "p": 1.0
+        }
+      },
+      "B2_vs_B1": {
+        "rouge_l": {
+          "n": 94,
+          "mean_diff": 0.0046,
+          "ci95": [
+            -0.0144,
+            0.0296
+          ],
+          "p": 0.752
+        },
+        "semsim": {
+          "n": 94,
+          "mean_diff": -0.1614,
+          "ci95": [
+            -0.1976,
+            -0.1246
+          ],
+          "p": 0.0
+        },
+        "nli_support": {
+          "n": 94,
+          "mean_diff": 0.8289,
+          "ci95": [
+            0.7731,
+            0.8806
+          ],
+          "p": 0.0
+        },
+        "fully_supported_mcnemar": {
+          "a_only": 75,
+          "b_only": 0,
+          "p": 0.0
+        }
+      }
+    }
+  }
+}

@@ -37,11 +37,13 @@ def load_liveqa() -> list[dict]:
         orig = q.find("Original-Question")
         subject = (orig.findtext("SUBJECT") or "").strip()
         message = (orig.findtext("MESSAGE") or "").strip()
+        refs = [(a.text or "").strip() for a in q.iter("ANSWER") if (a.text or "").strip()]
         rows.append(
             {
                 "qid": q.get("qid"),                      # "TQ1"
                 "original": f"{subject}. {message}".strip(". "),
                 "summary": (q.findtext("NLM-Summary") or "").strip(),
+                "references": refs,                       # expert reference answers (NLM)
             }
         )
     return rows

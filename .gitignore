@@ -11,8 +11,11 @@ __pycache__/
 
 # Downloaded datasets (re-create with: python scripts/download_data.py)
 data/raw/
+# Experiment-only models (python scripts/download_data.py --extra)
+models/extra/
 # Local answer cache
 data/cache/
+data/alt_index/
 
 # Editors / OS
 .vscode/
@@ -23,3 +26,5 @@ Thumbs.db
 
 # Personal viva/demo notes (not part of the submitted repo)
 prep/
+data/alt_index_build*.log
+experiments/results/*.log

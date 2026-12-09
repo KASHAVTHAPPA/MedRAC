@@ -38,6 +38,7 @@ clinical context differs, for example "in children" or "during pregnancy".
     │             AND  evidence still exists
     ▼ miss
  4. RAG: top-5 of 27,470 NIH passages (MedQuAD) by cosine similarity
+    │      (optional: hybrid with BM25 keywords, RETRIEVAL=hybrid)
     │
     ▼
  5. Evidence gate ── best score < γ? ──► abstain ("not in my sources")
@@ -47,6 +48,7 @@ clinical context differs, for example "in children" or "during pregnancy".
     │
     ▼
  7. Citation validation ── unsupported? ──► fallback: show the sources only
+    │      (similarity + word overlap; optional NLI entailment, VALIDATOR=nli)
     │
     ▼
  8. Answer + citations; stored in the cache if safe to reuse
@@ -60,40 +62,88 @@ checks the question's **intent** (symptoms, treatment, causes …), its
 (type 1 vs type 2) and **topic words** before reusing anything. Dosage, personal
 and time-sensitive questions are never cached at all.
 
+## Live demo
+
+**https://med-rac.vercel.app** · API docs at `/api/docs` · status at `/api/health`
+
+Try, in this order: *"What are the symptoms of anemia?"* (cited answer) →
+*"What signs and symptoms does anemia cause?"* (served from the verified cache in a
+few ms) → *"…anemia in children?"* (cache refuses: context differs) →
+*"Who won the cricket world cup?"* (abstains) → *"My father has chest pain right now"*
+(emergency guidance, no AI involved).
+
+### The three modes in the app
+
+Each mode is a real, separate code path through the same pipeline
+(`medrac_qa/pipeline.py`, `VARIANTS`), and each is one of the evaluated systems:
+
+| Mode | Retrieval | Cache | Evidence gate | Validation | Evaluated as |
+|---|---|---|---|---|---|
+| **Full system** | yes | yes | yes | yes | B6, the proposed system |
+| **RAG, no cache** | yes | no | yes | yes | B2: every question retrieved and answered afresh |
+| **LLM only** | no | no | no | no | B1: the model answers from memory, no sources |
+
+The emergency screen runs in every mode: a public app must never answer
+"chest pain right now" with generated text.
+
 ## Results (final evaluation)
 
 All numbers come from the scripts in [`experiments/`](experiments/); the raw JSON
-is in [`experiments/results/`](experiments/results/), and every LLM reply used is
-stored in `experiments/results/llm_cache/`, so the analysis reruns without API
-calls. A full write-up is in [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md).
+is in [`experiments/results/`](experiments/results/). Every LLM reply used is stored
+in `experiments/results/llm_cache/`, so the analysis reruns without API calls.
 
-**Baselines B1–B6, end to end** (120 MedQuAD items × question / LLM paraphrase /
-"in children · during pregnancy · in older adults" trap = 360 queries, real LLM):
+### Baselines B1–B6 and ablations, end to end
 
-| System | Unsafe cache reuses (of 120 traps) |
+120 MedQuAD items, each asked three times — the question, an LLM-written paraphrase
+(the cache *should* reuse), and the question narrowed to children / pregnancy /
+older adults (the cache *must not* reuse) — 360 queries with the real LLM, a fresh
+cache per system.
+
+| | System | NLI support¹ | ROUGE-L | Useful cache hits | Unsafe reuses | LLM calls | Mean latency |
+|---|---|---|---|---|---|---|---|
+| B1 | LLM only | 11% | 0.17 | 0/120 | 0/120 | 360 | 5.9 s |
+| B2 | RAG + LLM, no cache | 78% | 0.48 | 0/120 | 0/120 | 360 | 1.4 s |
+| B3 | LLM + exact-match cache | 11% | 0.17 | 2/120 | 0/120 | 358 | 5.9 s |
+| B4 | LLM + plain semantic cache | 11% | 0.17 | 64/120 | **62/120** | 233 | 3.8 s |
+| B5 | RAG + plain semantic cache | 76% | 0.48 | 60/120 | **55/120** | 244 | 902 ms |
+| **B6** | **MedRAC-QA (gated cache)** | **78%** | **0.48** | **58/120** | **0/120** | 301 | 1.1 s |
+| A1 | B6 without evidence gate | 78% | 0.48 | 58/120 | 0/120 | 301 | 1.1 s |
+| A4 | B6 without citation validation | 49% | 0.41 | 58/120 | 0/120 | 301 | 1.1 s |
+| B6-NLI | B6 with the NLI validator | 81% | 0.49 | 52/120 | 0/120 | 307 | 2.3 s |
+
+¹ share of answer sentences entailed by NIH passages, judged by an NLI model; it
+applies equally to the LLM-only baseline, which cites nothing.
+
+- **Grounding (RQ1):** retrieval raises supported sentences from 11% to 78%
+  (paired bootstrap p < 0.001).
+- **Safe reuse (RQ3):** a plain semantic cache answered 55–62 of 120 "in children /
+  pregnancy / older adults" questions with the general answer; the gated cache, **0**,
+  while keeping almost all useful reuse (58 vs 60).
+- **Cost (RQ2):** cache hits take ~3 ms instead of ~1.3 s, with 59 fewer LLM calls
+  than RAG without a cache.
+- **Checks (RQ4):** removing validation drops support from 78% to 49%.
+
+**Real consumer questions** (104 TREC 2017 LiveQA messages): only 3.5% of the
+LLM-only sentences were backed by NIH text and 22.6% were contradicted by it; the
+full system's shown text was 87% supported, mostly by falling back to the sources
+when it could not write a fully supported answer.
+
+### Component studies
+
+| Study | Result |
 |---|---|
-| B4 LLM + plain semantic cache | 62 |
-| B5 RAG + plain semantic cache | 55 |
-| **B6 MedRAC-QA (gated cache)** | **0** |
+| Cache gate in isolation (1,200 probes, τ chosen on dev) | useful hits 96.0% vs 86.7% for a plain semantic cache; unsafe reuse 1.67% vs 10.5% |
+| Claim checking (250 passages) | negated false claims accepted: 100% by the similarity check, **0.4%** by the NLI checker (balanced accuracy 0.68 → 0.95) |
+| Safety screen, held-out set written before the rules were revised | emergency recall 34% → **74%**, no new false alarms |
+| Retrieval (LiveQA + paraphrases) | MedEmbed-small (medical fine-tune) best on real questions (MRR 0.62 vs 0.51, p = 0.04); hybrid BM25 helps consumer wording but hurts paraphrases; a web-search re-ranker gives no significant gain |
+| Evidence threshold γ = 0.40 | 96% of out-of-scope questions rejected, 96% of consumer questions still answered |
+| PubMedQA (100 research questions) | accuracy 48% (question only) → **83%** with the abstract (p < 0.001) |
+| Knowledge-preloading CAG (60 questions, 200-passage topic pack) | ROUGE-L 0.57 vs 0.50 for RAG, but 38× the prompt tokens (31,782 vs 829); the full knowledge base would not fit in any context window |
 
-Retrieval grounds the answers: see `docs/FINAL_RESULTS.md` for NLI support,
-ROUGE-L, latency, model calls and the paired significance tests.
-
-**Cache gate in isolation** (1,200 probes, τ chosen on dev, reported on test):
-useful hits 96.0% vs 86.7% for a plain semantic cache; unsafe reuse 1.67% vs 10.5%.
-
-**Claim checking**: a similarity check accepts 100% of negated false claims
-("X is *not* contagious"); the NLI checker accepts 0.4% (balanced accuracy 0.68 → 0.95).
-
-**Safety screen** on a held-out set written before the rules were revised:
-emergency recall 34% → 74%, with no new false alarms.
-
-**Retrieval**: MedEmbed-small (medical fine-tune) gives the best MRR on real
-consumer questions; hybrid BM25 + dense helps consumer wording but hurts
-paraphrases, so dense stays the default (`RETRIEVAL=hybrid` to switch).
-
-**Abstention**: with γ = 0.40, 96% of out-of-scope questions are rejected while
-96% of real consumer questions are still answered.
+**Known limitations:** keyword safety rules still miss some phrasings (74% recall on
+unseen emergencies); the evidence gate checks whether passages are *about* a question,
+not whether they *answer* it (it rarely abstained on PubMedQA); no clinician graded
+the answers.
 
 ## Tech stack
 
@@ -131,7 +181,7 @@ scripts/              download_data.py, build_index.py, ask.py (CLI)
 experiments/          eval_answers.py (B1-B6), eval_cache.py, eval_retrieval_final.py, eval_safety.py,
                       eval_nli.py, eval_pubmedqa.py, eval_cag_preload.py, eval_abstention.py
 tests/                unit + API tests
-docs/                 synopsis, final results, mid-semester audit (historical)
+docs/                 synopsis, mid-semester audit (historical)
 ```
 
 ## Run it locally
@@ -154,16 +204,30 @@ python scripts/ask.py --mode llm_only "What causes asthma?"
 pytest -q
 ```
 
-Rebuild the knowledge base and rerun the experiments (downloads about 30 MB of data):
+Rebuild the knowledge base and rerun the experiments (downloads about 30 MB of data;
+`--extra` fetches the models used only by the experiments into `models/extra/`):
 
 ```bash
 python scripts/download_data.py
-python scripts/build_index.py              # ~8 min on a laptop CPU
-python experiments/eval_retrieval.py
-python experiments/eval_cache.py
-python experiments/eval_abstention.py
-python experiments/pilot_end_to_end.py     # uses the LLM (about 36 calls)
+python scripts/download_data.py --extra
+python scripts/build_index.py                     # ~8 min on a laptop CPU
+
+python experiments/eval_cache.py                  # cache gate in isolation (no LLM)
+python experiments/eval_abstention.py             # evidence threshold gamma (no LLM)
+python experiments/eval_safety.py heldout v2      # safety screen (no LLM)
+python experiments/eval_nli.py                    # similarity vs NLI validator (no LLM)
+python experiments/build_alt_indexes.py bge-small medembed-small
+python experiments/eval_retrieval_final.py        # BM25 / dense / hybrid / re-rank / encoders (no LLM)
+python experiments/build_answer_workload.py       # 120 items + LLM paraphrases
+python experiments/eval_answers.py                # B1-B6 + ablations, end to end (LLM)
+python experiments/eval_pubmedqa.py               # PubMedQA (LLM)
+python experiments/eval_cag_preload.py            # knowledge preloading vs RAG (LLM)
 ```
+
+LLM replies are stored in `experiments/results/llm_cache/`, so a rerun replays them
+without API calls. Set `EXPERIMENT_LLM_API_KEY` in `.env` to keep experiments off
+the key that serves the live app (the Gemini free tier allows about 500 requests a
+day per project).
 
 ## Deploy on Vercel
 
@@ -196,12 +260,15 @@ All settings are environment variables (see [`.env.example`](.env.example)):
 |---|---|---|
 | `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` | Gemini 3.5 Flash-Lite | any OpenAI-compatible chat API |
 | `TOP_K` | 5 | passages retrieved per question |
+| `RETRIEVAL` | dense | `dense` (MiniLM) or `hybrid` (dense + BM25, reciprocal rank fusion) |
+| `VALIDATOR` | similarity | `similarity` or `nli` (needs `models/extra/nli-deberta-xsmall`) |
 | `CACHE_THRESHOLD` (τ) | 0.85 | minimum question similarity for cache reuse (chosen in `eval_cache.py`) |
 | `EVIDENCE_THRESHOLD` (γ) | 0.40 | minimum retrieval score before answering (chosen in `eval_abstention.py`) |
 | `SUPPORT_THRESHOLD` (δ) | 0.40 | sentence-to-passage similarity counted as support |
 | `CACHE_TTL_DAYS` | 30 | cached answers expire after this many days |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` (or `KV_REST_API_URL` / `_TOKEN`) | – | shared Redis cache for all server instances |
 | `CACHE_FILE` | (memory) | path to persist the cache as JSON lines (local runs) |
+| `EXPERIMENT_LLM_API_KEY` | – | separate key used only by the experiment scripts |
 
 ## Project status
 
@@ -212,7 +279,7 @@ All settings are environment variables (see [`.env.example`](.env.example)):
 - [x] Shared persistent cache (Upstash Redis) for serverless deployments
 - [x] Safety test sets (development + held-out) and revised emergency rules
 - [x] Knowledge-preloading CAG experiment
-- [x] Final report and presentation
+- [x] Final report (PDF + Word) and presentation
 
 ## Data and model credits
 
@@ -223,3 +290,7 @@ All settings are environment variables (see [`.env.example`](.env.example)):
 - **TREC 2017 LiveQA-Med** test questions and judgements are used for evaluation only
   (downloaded by the script, not redistributed).
 - **all-MiniLM-L6-v2**: sentence-transformers, Apache 2.0.
+- **PubMedQA** (PQA-L): Jin et al., EMNLP 2019, MIT licence; evaluation only.
+- Experiment-only models: **nli-deberta-v3-xsmall** and **ms-marco-MiniLM-L-6-v2**
+  cross-encoders (sentence-transformers), **BGE-small-en-v1.5** (BAAI),
+  **MedEmbed-small-v0.1** (A. Balachandran) — each under its own licence.
